@@ -1,4 +1,4 @@
-commit_memo <- "'skip complex sample survey trends on linux'"
+commit_memo <- "'pnad ci'"
 
 # source( file.path( path.expand( "~" ) , "Github/asdfree/vignetterator/generate.R" ) )
 
