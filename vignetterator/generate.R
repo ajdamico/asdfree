@@ -1,4 +1,4 @@
-commit_memo <- "'pnad ci'"
+commit_memo <- "'ci'"
 
 # source( file.path( path.expand( "~" ) , "Github/asdfree/vignetterator/generate.R" ) )
 
