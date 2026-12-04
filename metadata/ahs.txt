@@ -68,9 +68,8 @@ Download and import the national 2023 flat file:
 
 ```{r eval = FALSE , results = "hide" }
 library(haven)
-library(httr)
 
-tf <- tempfile()
+tf_zip <- tempfile()
 
 this_url <-
 	paste0(
@@ -78,9 +77,11 @@ this_url <-
 		"2023/AHS%202023%20National%20PUF%20v1.1%20Flat%20SAS.zip"
 	)
 
-GET( this_url , write_disk( tf ) , progress() )
+download.file( this_url , tf_zip , mode = 'wb' )
 
-chapter_tag_tbl <- read_sas( tf )
+tf_sas7bdat <- unzip( tf_zip , exdir = tempdir() )
+
+chapter_tag_tbl <- read_sas( tf_sas7bdat )
 
 chapter_tag_df <- data.frame( chapter_tag_tbl )
 

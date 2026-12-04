@@ -1244,23 +1244,24 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <h2>Download, Import, Preparation<a href="american-housing-survey-ahs.html#download-import-preparation-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Download and import the national 2023 flat file:</p>
 <div class="sourceCode" id="cb56"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb56-1"><a href="american-housing-survey-ahs.html#cb56-1" tabindex="-1"></a><span class="fu">library</span>(haven)</span>
-<span id="cb56-2"><a href="american-housing-survey-ahs.html#cb56-2" tabindex="-1"></a><span class="fu">library</span>(httr)</span>
-<span id="cb56-3"><a href="american-housing-survey-ahs.html#cb56-3" tabindex="-1"></a></span>
-<span id="cb56-4"><a href="american-housing-survey-ahs.html#cb56-4" tabindex="-1"></a>tf <span class="ot">&lt;-</span> <span class="fu">tempfile</span>()</span>
-<span id="cb56-5"><a href="american-housing-survey-ahs.html#cb56-5" tabindex="-1"></a></span>
-<span id="cb56-6"><a href="american-housing-survey-ahs.html#cb56-6" tabindex="-1"></a>this_url <span class="ot">&lt;-</span></span>
-<span id="cb56-7"><a href="american-housing-survey-ahs.html#cb56-7" tabindex="-1"></a>    <span class="fu">paste0</span>(</span>
-<span id="cb56-8"><a href="american-housing-survey-ahs.html#cb56-8" tabindex="-1"></a>        <span class="st">&quot;https://www2.census.gov/programs-surveys/ahs/&quot;</span> ,</span>
-<span id="cb56-9"><a href="american-housing-survey-ahs.html#cb56-9" tabindex="-1"></a>        <span class="st">&quot;2023/AHS%202023%20National%20PUF%20v1.1%20Flat%20SAS.zip&quot;</span></span>
-<span id="cb56-10"><a href="american-housing-survey-ahs.html#cb56-10" tabindex="-1"></a>    )</span>
-<span id="cb56-11"><a href="american-housing-survey-ahs.html#cb56-11" tabindex="-1"></a></span>
-<span id="cb56-12"><a href="american-housing-survey-ahs.html#cb56-12" tabindex="-1"></a><span class="fu">GET</span>( this_url , <span class="fu">write_disk</span>( tf ) , <span class="fu">progress</span>() )</span>
-<span id="cb56-13"><a href="american-housing-survey-ahs.html#cb56-13" tabindex="-1"></a></span>
-<span id="cb56-14"><a href="american-housing-survey-ahs.html#cb56-14" tabindex="-1"></a>ahs_tbl <span class="ot">&lt;-</span> <span class="fu">read_sas</span>( tf )</span>
-<span id="cb56-15"><a href="american-housing-survey-ahs.html#cb56-15" tabindex="-1"></a></span>
-<span id="cb56-16"><a href="american-housing-survey-ahs.html#cb56-16" tabindex="-1"></a>ahs_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>( ahs_tbl )</span>
-<span id="cb56-17"><a href="american-housing-survey-ahs.html#cb56-17" tabindex="-1"></a></span>
-<span id="cb56-18"><a href="american-housing-survey-ahs.html#cb56-18" tabindex="-1"></a><span class="fu">names</span>( ahs_df ) <span class="ot">&lt;-</span> <span class="fu">tolower</span>( <span class="fu">names</span>( ahs_df ) )</span></code></pre></div>
+<span id="cb56-2"><a href="american-housing-survey-ahs.html#cb56-2" tabindex="-1"></a></span>
+<span id="cb56-3"><a href="american-housing-survey-ahs.html#cb56-3" tabindex="-1"></a>tf_zip <span class="ot">&lt;-</span> <span class="fu">tempfile</span>()</span>
+<span id="cb56-4"><a href="american-housing-survey-ahs.html#cb56-4" tabindex="-1"></a></span>
+<span id="cb56-5"><a href="american-housing-survey-ahs.html#cb56-5" tabindex="-1"></a>this_url <span class="ot">&lt;-</span></span>
+<span id="cb56-6"><a href="american-housing-survey-ahs.html#cb56-6" tabindex="-1"></a>    <span class="fu">paste0</span>(</span>
+<span id="cb56-7"><a href="american-housing-survey-ahs.html#cb56-7" tabindex="-1"></a>        <span class="st">&quot;https://www2.census.gov/programs-surveys/ahs/&quot;</span> ,</span>
+<span id="cb56-8"><a href="american-housing-survey-ahs.html#cb56-8" tabindex="-1"></a>        <span class="st">&quot;2023/AHS%202023%20National%20PUF%20v1.1%20Flat%20SAS.zip&quot;</span></span>
+<span id="cb56-9"><a href="american-housing-survey-ahs.html#cb56-9" tabindex="-1"></a>    )</span>
+<span id="cb56-10"><a href="american-housing-survey-ahs.html#cb56-10" tabindex="-1"></a></span>
+<span id="cb56-11"><a href="american-housing-survey-ahs.html#cb56-11" tabindex="-1"></a><span class="fu">download.file</span>( this_url , tf_zip , <span class="at">mode =</span> <span class="st">&#39;wb&#39;</span> )</span>
+<span id="cb56-12"><a href="american-housing-survey-ahs.html#cb56-12" tabindex="-1"></a></span>
+<span id="cb56-13"><a href="american-housing-survey-ahs.html#cb56-13" tabindex="-1"></a>tf_sas7bdat <span class="ot">&lt;-</span> <span class="fu">unzip</span>( tf_zip , <span class="at">exdir =</span> <span class="fu">tempdir</span>() )</span>
+<span id="cb56-14"><a href="american-housing-survey-ahs.html#cb56-14" tabindex="-1"></a></span>
+<span id="cb56-15"><a href="american-housing-survey-ahs.html#cb56-15" tabindex="-1"></a>ahs_tbl <span class="ot">&lt;-</span> <span class="fu">read_sas</span>( tf_sas7bdat )</span>
+<span id="cb56-16"><a href="american-housing-survey-ahs.html#cb56-16" tabindex="-1"></a></span>
+<span id="cb56-17"><a href="american-housing-survey-ahs.html#cb56-17" tabindex="-1"></a>ahs_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>( ahs_tbl )</span>
+<span id="cb56-18"><a href="american-housing-survey-ahs.html#cb56-18" tabindex="-1"></a></span>
+<span id="cb56-19"><a href="american-housing-survey-ahs.html#cb56-19" tabindex="-1"></a><span class="fu">names</span>( ahs_df ) <span class="ot">&lt;-</span> <span class="fu">tolower</span>( <span class="fu">names</span>( ahs_df ) )</span></code></pre></div>
 <div id="save-locally-2" class="section level3 unnumbered hasAnchor">
 <h3>Save Locally  <a href="american-housing-survey-ahs.html#save-locally-2" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Save the object at any point:</p>
