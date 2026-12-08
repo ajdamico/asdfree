@@ -1243,24 +1243,34 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="download-import-preparation-29" class="section level2 unnumbered hasAnchor">
 <h2>Download, Import, Preparation<a href="national-survey-on-drug-use-and-health-nsduh.html#download-import-preparation-29" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Download and import the national file:</p>
-<div class="sourceCode" id="cb859"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb859-1"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-1" tabindex="-1"></a>zip_tf <span class="ot">&lt;-</span> <span class="fu">tempfile</span>()</span>
+<div class="sourceCode" id="cb859"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb859-1"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-1" tabindex="-1"></a><span class="fu">library</span>(curl)</span>
 <span id="cb859-2"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-2" tabindex="-1"></a></span>
-<span id="cb859-3"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-3" tabindex="-1"></a>zip_url <span class="ot">&lt;-</span></span>
-<span id="cb859-4"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-4" tabindex="-1"></a>    <span class="st">&quot;https://www.samhsa.gov/data/system/files/media-puf-file/nsduh-2023-ds0001-bndl-data-r_v2.zip&quot;</span></span>
-<span id="cb859-5"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-5" tabindex="-1"></a>    </span>
-<span id="cb859-6"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-6" tabindex="-1"></a><span class="fu">download.file</span>( zip_url , zip_tf , <span class="at">mode =</span> <span class="st">&#39;wb&#39;</span> )</span>
-<span id="cb859-7"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-7" tabindex="-1"></a></span>
-<span id="cb859-8"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-8" tabindex="-1"></a>nsduh_rdata <span class="ot">&lt;-</span> <span class="fu">unzip</span>( zip_tf , <span class="at">exdir =</span> <span class="fu">tempdir</span>() )</span>
-<span id="cb859-9"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-9" tabindex="-1"></a></span>
-<span id="cb859-10"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-10" tabindex="-1"></a>nsduh_rdata_contents <span class="ot">&lt;-</span> <span class="fu">load</span>( nsduh_rdata )</span>
-<span id="cb859-11"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-11" tabindex="-1"></a></span>
-<span id="cb859-12"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-12" tabindex="-1"></a>nsduh_df_name <span class="ot">&lt;-</span> <span class="fu">grep</span>( <span class="st">&#39;PUF&#39;</span> , nsduh_rdata_contents , <span class="at">value =</span> <span class="cn">TRUE</span> , <span class="at">ignore.case =</span> <span class="cn">TRUE</span> )</span>
-<span id="cb859-13"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-13" tabindex="-1"></a></span>
-<span id="cb859-14"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-14" tabindex="-1"></a>nsduh_df <span class="ot">&lt;-</span> <span class="fu">get</span>( nsduh_df_name )</span>
+<span id="cb859-3"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-3" tabindex="-1"></a>h <span class="ot">&lt;-</span> <span class="fu">new_handle</span>()</span>
+<span id="cb859-4"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-4" tabindex="-1"></a></span>
+<span id="cb859-5"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-5" tabindex="-1"></a><span class="fu">handle_setopt</span>(</span>
+<span id="cb859-6"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-6" tabindex="-1"></a>    h ,</span>
+<span id="cb859-7"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-7" tabindex="-1"></a>    <span class="at">useragent =</span> <span class="st">&quot;Mozilla/5.0 (compatible; data-download/1.0)&quot;</span> ,</span>
+<span id="cb859-8"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-8" tabindex="-1"></a>    <span class="at">http_version =</span> 1L</span>
+<span id="cb859-9"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-9" tabindex="-1"></a>)</span>
+<span id="cb859-10"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-10" tabindex="-1"></a></span>
+<span id="cb859-11"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-11" tabindex="-1"></a>zip_tf <span class="ot">&lt;-</span> <span class="fu">tempfile</span>()</span>
+<span id="cb859-12"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-12" tabindex="-1"></a></span>
+<span id="cb859-13"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-13" tabindex="-1"></a>zip_url <span class="ot">&lt;-</span></span>
+<span id="cb859-14"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-14" tabindex="-1"></a>    <span class="st">&quot;https://www.samhsa.gov/data/system/files/media-puf-file/nsduh-2023-ds0001-bndl-data-r_v2.zip&quot;</span></span>
 <span id="cb859-15"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-15" tabindex="-1"></a></span>
-<span id="cb859-16"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-16" tabindex="-1"></a><span class="fu">names</span>( nsduh_df ) <span class="ot">&lt;-</span> <span class="fu">tolower</span>( <span class="fu">names</span>( nsduh_df ) )</span>
+<span id="cb859-16"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-16" tabindex="-1"></a><span class="fu">curl_download</span>( zip_url , zip_tf , <span class="at">mode =</span> <span class="st">&#39;wb&#39;</span> , <span class="at">handle =</span> h )</span>
 <span id="cb859-17"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-17" tabindex="-1"></a></span>
-<span id="cb859-18"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-18" tabindex="-1"></a>nsduh_df[ , <span class="st">&#39;one&#39;</span> ] <span class="ot">&lt;-</span> <span class="dv">1</span></span></code></pre></div>
+<span id="cb859-18"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-18" tabindex="-1"></a>nsduh_rdata <span class="ot">&lt;-</span> <span class="fu">unzip</span>( zip_tf , <span class="at">exdir =</span> <span class="fu">tempdir</span>() )</span>
+<span id="cb859-19"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-19" tabindex="-1"></a></span>
+<span id="cb859-20"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-20" tabindex="-1"></a>nsduh_rdata_contents <span class="ot">&lt;-</span> <span class="fu">load</span>( nsduh_rdata )</span>
+<span id="cb859-21"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-21" tabindex="-1"></a></span>
+<span id="cb859-22"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-22" tabindex="-1"></a>nsduh_df_name <span class="ot">&lt;-</span> <span class="fu">grep</span>( <span class="st">&#39;PUF&#39;</span> , nsduh_rdata_contents , <span class="at">value =</span> <span class="cn">TRUE</span> , <span class="at">ignore.case =</span> <span class="cn">TRUE</span> )</span>
+<span id="cb859-23"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-23" tabindex="-1"></a></span>
+<span id="cb859-24"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-24" tabindex="-1"></a>nsduh_df <span class="ot">&lt;-</span> <span class="fu">get</span>( nsduh_df_name )</span>
+<span id="cb859-25"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-25" tabindex="-1"></a></span>
+<span id="cb859-26"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-26" tabindex="-1"></a><span class="fu">names</span>( nsduh_df ) <span class="ot">&lt;-</span> <span class="fu">tolower</span>( <span class="fu">names</span>( nsduh_df ) )</span>
+<span id="cb859-27"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-27" tabindex="-1"></a></span>
+<span id="cb859-28"><a href="national-survey-on-drug-use-and-health-nsduh.html#cb859-28" tabindex="-1"></a>nsduh_df[ , <span class="st">&#39;one&#39;</span> ] <span class="ot">&lt;-</span> <span class="dv">1</span></span></code></pre></div>
 <div id="save-locally-29" class="section level3 unnumbered hasAnchor">
 <h3>Save Locally  <a href="national-survey-on-drug-use-and-health-nsduh.html#save-locally-29" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Save the object at any point:</p>
