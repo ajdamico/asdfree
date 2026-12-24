@@ -1,4 +1,4 @@
-commit_memo <- "'ci'"
+commit_memo <- "'scf'"
 
 # source( file.path( path.expand( "~" ) , "Github/asdfree/vignetterator/generate.R" ) )
 
